@@ -5,7 +5,7 @@
 #   HearthstoneAccess.dll  the same mod DLL as the Mac (it picks Windows speech and paths at runtime)
 #   hsa-patcher.exe        the patcher, self-contained for Windows x64 (no .NET needed)
 #   hooks.txt, Strings/, Sounds/, VERSION
-# Speech DLLs come from windows/speech (the official HSA's Tolk set, git-ignored); the installer is
+# Speech DLLs come from the pinned Tolk release in windows/speech (git-ignored); the installer is
 # windows/hsa-windows.ps1. The hooks are only checked against the Mac game's libraries so far: rerun the checks against
 # the Windows game's Managed folder (WIN_MANAGED=<folder>) once a copy is here.
 set -euo pipefail
@@ -14,6 +14,7 @@ SRC=dist/HearthstoneAccessRewrite
 OUT=dist/windows/HearthstoneAccess
 [ -f "$SRC/HearthstoneAccess.dll" ] || { echo "Run ./build.sh first"; exit 1; }
 # Speech is required even when building the Windows package on a Mac.
+python3 -I windows/prepare-speech.py
 speech=(Tolk.dll SAAPI64.dll nvdaControllerClient64.dll)
 for dll in "${speech[@]}"; do
     file="windows/speech/$dll"

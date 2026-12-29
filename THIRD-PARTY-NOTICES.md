@@ -15,7 +15,7 @@ The local build uses Hearthstone and Unity assemblies as references. It copies t
 - The patcher references [Mono.Cecil 0.11.6](https://www.nuget.org/packages/Mono.Cecil/0.11.6) by Jb Evain and [Microsoft.ILVerification 8.0.0](https://www.nuget.org/packages/Microsoft.ILVerification/8.0.0) by Microsoft. The package metadata lists the MIT license for each.
 - The mod and Windows projects use [Microsoft.NETFramework.ReferenceAssemblies 1.0.3](https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies/1.0.3) at build time.
 - The patcher packages a self-contained .NET runtime. When distributing binaries, retain the licenses and notices for the exact packages and runtime used. The [.NET runtime repository](https://github.com/dotnet/runtime) provides versioned license and third-party notice files.
-- Windows speech uses [Tolk](https://github.com/dkager/tolk), `SAAPI64.dll` and `nvdaControllerClient64.dll`. The [Windows build instructions](rewrite/README.md#windows-speech-libraries) identify the tested inputs. The source snapshot excludes these binaries. Check the terms, notices and any source obligations for each version before redistributing it.
+- Windows speech uses the [boz700908 Tolk fork](https://github.com/boz700908/tolk/tree/add14ac4bcf6d13867c645b6535f14f65f39c3f2) and its accompanying `SAAPI64.dll` and `nvdaControllerClient64.dll`. The [Windows build instructions](rewrite/README.md#windows-speech-libraries) identify the build inputs. See the release's license files and the terms for the included helpers before distributing builds.
 
 ## Mac background helper
 

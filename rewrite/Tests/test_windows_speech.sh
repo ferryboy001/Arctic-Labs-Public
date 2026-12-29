@@ -10,7 +10,9 @@ cd "$scratch"
 mkdir -p dist/HearthstoneAccessRewrite
 touch dist/HearthstoneAccessRewrite/HearthstoneAccess.dll
 printf '#!/bin/bash\ntouch build-started\nexit 99\n' > dotnet
-chmod +x dotnet
+# Leave the fixture files as supplied so these cases exercise the packaging checks.
+printf '#!/bin/bash\n[ "$*" = "-I windows/prepare-speech.py" ]\n' > python3
+chmod +x dotnet python3
 export PATH="$scratch:$PATH"
 
 reject() {

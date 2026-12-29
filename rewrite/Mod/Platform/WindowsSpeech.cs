@@ -6,7 +6,7 @@ using HearthstoneAccess.Core;
 
 namespace HearthstoneAccess.Platform
 {
-    // Windows speech: the running screen reader (NVDA, JAWS and others) through Tolk, or the Windows voice (SAPI) when
+    // Windows speech: the running screen reader (NVDA, JAWS and others) through Tolk, or the Windows voice when
     // none is running. Tolk.dll and its helpers (nvdaControllerClient64.dll, SAAPI64.dll) are installed with the mod in
     // Accessibility\HearthstoneAccess, outside the game's own folders, so a game update or a Battle.net repair never
     // removes them. MacSpeech hands every call here on Windows.
@@ -156,7 +156,7 @@ namespace HearthstoneAccess.Platform
                 Tolk_TrySAPI(true);
                 Tolk_PreferSAPI(false);
                 var now = ScreenReaderName();
-                if (now != null && now != "SAPI")
+                if (!IsSystemVoice(now))
                 {
                     ModLog.Info($"WindowsSpeech: now speaking with {now}");
                     SilenceVoice();
@@ -430,7 +430,7 @@ namespace HearthstoneAccess.Platform
             LookForScreenReaderAgain();
         }
 
-        // The screen reader Tolk is talking to ("NVDA", "JAWS", "SAPI"), or null
+        // The name of Tolk's active screen reader or Windows speech engine, or null.
         internal static string ScreenReaderName()
         {
             if (!s_loaded)
@@ -448,11 +448,14 @@ namespace HearthstoneAccess.Platform
             }
         }
 
-        // Tolk's IsUsingSAPI: true when no screen reader is doing the talking
         internal static bool IsUsingSystemVoice()
         {
-            var name = ScreenReaderName();
-            return name == null || name == "SAPI";
+            return IsSystemVoice(ScreenReaderName());
+        }
+
+        private static bool IsSystemVoice(string name)
+        {
+            return name == null || name == "SAPI" || name == "OneCore";
         }
 
         // For the mod options menu

@@ -103,29 +103,20 @@ options (F3, Logs) adds step-by-step lines for one session; a `verbose-log.txt` 
 
 ## Windows speech libraries
 
-Build the Windows package on the Mac after the mod passes `./build.sh`. The three Windows speech libraries
-are separate build inputs. Keep these files out of Git.
+Build the Windows package on the Mac after the mod passes `./build.sh`. The Windows build uses
+[boz700908's Tolk release](https://github.com/boz700908/tolk/releases/tag/release-build), pinned to the
+ZIP built from commit `add14ac4bcf6d13867c645b6535f14f65f39c3f2`. It verifies the ZIP and stages the
+`x64/Release` copies of `Tolk.dll`, `SAAPI64.dll` and `nvdaControllerClient64.dll` in
+`rewrite/windows/speech/`. Subsequent builds reuse the staged files when their checksums match.
 
-Copy the 64-bit `Tolk.dll`, `SAAPI64.dll` and `nvdaControllerClient64.dll` from a trusted Windows speech
-library distribution into `rewrite/windows/speech/`. You can also copy them from the
-`files` folder of an existing standalone Windows package. From `rewrite/`, verify the tested set and build the ZIPs.
+To prepare the DLLs from a local copy of the pinned ZIP, run this from `rewrite/`.
 
 ```bash
-(
-    set -eu
-    cd windows/speech
-    shasum -a 256 -c - <<'SHA256'
-e09c215ac957b7693d6a57508a4bd5a701f12df6e846674774c87d672f04fff4  Tolk.dll
-5e7256de486fa91f5fd7d3d3650e7f6e60b75b6a60b09525ad8cac0d4bce29ab  SAAPI64.dll
-41c1f5df5997e798fcfbf7c8f2589de811e768b069a60710600cf57cb23a0b09  nvdaControllerClient64.dll
-SHA256
-    cd ../..
-    ./build-windows.sh
-)
+python3 -I windows/prepare-speech.py /path/to/tolk.zip
+./build-windows.sh
 ```
 
-If a checksum differs, verify the library's source and version before building.
-The build stops if a required file is missing, empty or unreadable. Both ZIPs in `dist/windows/` must contain byte-for-byte copies of the inputs.
+Both ZIPs in `dist/windows/` must contain byte-for-byte copies of the staged DLLs.
 Run `bash Tests/test_windows_speech.sh` to exercise the missing-file checks without a Windows PC.
 For a live test on Windows, check speech with a screen reader and again with the Windows voice.
 
