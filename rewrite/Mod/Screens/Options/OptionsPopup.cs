@@ -59,6 +59,12 @@ namespace HearthstoneAccess
                 AddButton(m_game.m_miscellaneousButton, "GLOBAL_OPTIONS_OTHER_LABEL");
             }
             AddButton(m_game.m_privacyButton, "GLOBAL_AADC_BUTTON_PRIVACY");
+            foreach (var button in m_game.GetComponentsInChildren<UIBButton>(true))
+            {
+                string name = button.gameObject.name;
+                if (name == "SoloStoneOptionsButton" || name == "SoloStoneTrackerOptionsButton")
+                    m_menu.AddOption(button.GetText(), () => { if (GameUi.IsOn(button)) button.TriggerRelease(); });
+            }
             Add(new CheckBoxControl(this, Words.Get(WordKey.OPTIONS_MENU_DEBUG_LOGGING_OPTION), ModLog.ToggleDebugLogging, () => ModLog.DebugLogging));
             m_menu.StartReading();
         }

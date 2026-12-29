@@ -49,8 +49,23 @@ namespace HearthstoneAccess
 
         internal static string ModFolder => Path.Combine(Accessibility, "HearthstoneAccess");
 
-        internal static string Setting(string name) => Path.Combine(Accessibility, name);
+        private static readonly string SoloStoneData = FindSoloStoneData();
 
-        internal static string Log => Path.Combine(ModFolder, "HearthstoneAccess.log");
+        private static string FindSoloStoneData()
+        {
+            var args = Environment.GetCommandLineArgs();
+            for (int i = 0; i + 1 < args.Length; i++)
+                if (args[i] == "-hs-installer-root")
+                    return Path.Combine(args[i + 1], "reports", "HearthstoneAccess");
+            return null;
+        }
+
+        internal static bool IsSoloStone => SoloStoneData != null;
+
+        internal static string DataFolder => SoloStoneData ?? ModFolder;
+
+        internal static string Setting(string name) => Path.Combine(SoloStoneData ?? Accessibility, name);
+
+        internal static string Log => Path.Combine(DataFolder, "HearthstoneAccess.log");
     }
 }

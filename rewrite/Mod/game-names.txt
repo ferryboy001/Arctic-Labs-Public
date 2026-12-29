@@ -660,6 +660,7 @@ DungeonCrawlBossKillCounter.m_runWins
 AccordionMenuTray.m_AttemptedLoad
 AdventureBookPageDisplay.m_flipToChapterCallback
 method:AdventureBookPageDisplay.OnBookStoreChosenEvent/1
+method:AdventureChooserTray.OnNavigateBack/0
 method:AdventureClassChallenge.SetScenario/1
 AdventureClassChallenge/ClassChallengeData.defeated
 AdventureDungeonCrawlDisplay.m_defeatedBossIds

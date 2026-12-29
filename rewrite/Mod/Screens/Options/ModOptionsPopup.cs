@@ -217,7 +217,8 @@ namespace HearthstoneAccess
             };
             // The first three commands open the installed app on both platforms.
             m_mainMenu.AddOption(Text.Get("ACCESSIBILITY_REWRITE_OPTIONS_CHANGE_MESSAGES", "Change what the mod says"), OpenPhraseEditor);
-            m_mainMenu.AddOption(Text.Get("ACCESSIBILITY_REWRITE_OPTIONS_CHECK_FOR_UPDATE", "Check for a newer version of Hearthstone Maccess"), CheckForUpdate);
+            if (!Paths.IsSoloStone)
+                m_mainMenu.AddOption(Text.Get("ACCESSIBILITY_REWRITE_OPTIONS_CHECK_FOR_UPDATE", "Check for a newer version of Hearthstone Maccess"), CheckForUpdate);
             m_mainMenu.AddOption(Text.Get("ACCESSIBILITY_REWRITE_OPTIONS_REPAIR", "Repair Hearthstone Maccess"), OfferRepair);
             m_mainMenu.AddOption(SpeechSection.Name, () => SpeechSection.Open(this));
             m_mainMenu.AddOption(AnnouncementsName(), OpenAnnouncements);

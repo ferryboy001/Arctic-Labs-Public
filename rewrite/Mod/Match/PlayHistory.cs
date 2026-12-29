@@ -38,7 +38,7 @@ namespace HearthstoneAccess
         internal void SaveToFile(string filePath)
         {
             if (m_entries.Count == 0) return;
-            string battleLogsPath = Path.Combine(Paths.GameRoot, "battle logs"); // (Unity's own data path is inside Hearthstone.app on a Mac)
+            string battleLogsPath = Path.Combine(Paths.IsSoloStone ? Paths.DataFolder : Paths.GameRoot, "battle logs"); // (Unity's own data path is inside Hearthstone.app on a Mac)
             var entries = new List<string>(m_entries);
             for (int i = 0; i < entries.Count; i++)
             {

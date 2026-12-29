@@ -14,7 +14,7 @@ namespace HearthstoneAccess
         private static Dictionary<string, string> s_values;
 
         // The name is an old one: players' options are in it
-        private static string FilePath => Path.Combine(Paths.ModFolder, "classic-options.txt");
+        private static string FilePath => Path.Combine(Paths.DataFolder, "classic-options.txt");
 
         private static readonly Dictionary<string, string> s_optionsTxtKeys = new Dictionary<string, string>
         {
@@ -79,7 +79,7 @@ namespace HearthstoneAccess
         {
             try
             {
-                Directory.CreateDirectory(Paths.ModFolder);
+                Directory.CreateDirectory(Paths.DataFolder);
                 var lines = new List<string>();
                 foreach (var pair in s_values)
                 {

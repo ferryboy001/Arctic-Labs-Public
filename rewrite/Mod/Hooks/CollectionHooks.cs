@@ -276,6 +276,7 @@ namespace HearthstoneAccess
             {
                 if (i is PackOpening packs)
                 {
+                    Ui.DropUI(OpenedPackPopup.Get());
                     PackOpeningScreen.Get().Attach(packs).ReadChoosePack();
                 }
             });

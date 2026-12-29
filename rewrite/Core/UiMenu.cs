@@ -264,6 +264,13 @@ namespace HearthstoneAccess.Core
             return true;
         }
 
+        internal int ExternalMenuSelection => m_curOptionIdx;
+
+        internal void SelectForExternalMenu(int index)
+        {
+            if (index >= 0 && index < m_options.Count) m_curOptionIdx = index;
+        }
+
         public void StartReading(bool readMenuName = true)
         {
             if (readMenuName)

@@ -585,6 +585,11 @@ namespace HearthstoneAccess
                     skip.Cancel();
                     return;
                 }
+                if (FocusedPopup() is SoloStoneMenu.MenuPopup && KeyBinding.OPEN_GAME_MENU.IsPressed())
+                {
+                    // SoloStone's native Escape handlers own this key. Backspace is handled by the spoken menu.
+                    return;
+                }
                 HandleGlobalInput();
 
                 var popup = FocusedPopup();

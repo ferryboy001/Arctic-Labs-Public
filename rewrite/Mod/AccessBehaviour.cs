@@ -371,6 +371,11 @@ namespace HearthstoneAccess
                 m_lastScene = sceneName;
             }
 
+            // SoloStone boots directly into the offline hub without the retail Hub.RegisterEventListeners hook.
+            if (Paths.IsSoloStone && MenuHooks.Ready && scene == GameBinding.Scene.Hub
+                && Ui.CurrentScreen == null && !GameBinding.IsTransitioning() && Box.Get() != null)
+                HubScreen.Get().OnHubOpened();
+
             // The general dialog reader, for the dialogs with no reader of their own (all of them without the menus'
             // hooks)
             bool dialog = SelfTest.PartOk("dialogs", out _) && m_dialogScreen.Wanted()

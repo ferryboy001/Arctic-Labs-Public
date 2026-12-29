@@ -46,9 +46,9 @@ namespace HearthstoneAccess
                         s_mainThread = Thread.CurrentThread.ManagedThreadId;
                         RanBefore = File.Exists(Paths.Log);
                     }
-                    Directory.CreateDirectory(Paths.ModFolder);
+                    Directory.CreateDirectory(Paths.DataFolder);
                     var path = Paths.Log;
-                    var older = Path.Combine(Paths.ModFolder, OlderLogName);
+                    var older = Path.Combine(Paths.DataFolder, OlderLogName);
                     if (File.Exists(path) && !StartsWithPrivacyMarker(path) && !File.Exists(older))
                     {
                         // A log from an early version, which didn't leave other people's names out yet (LogPrivacy):
@@ -69,7 +69,7 @@ namespace HearthstoneAccess
                     s_writer = new StreamWriter(new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false));
                     s_writer.AutoFlush = false;
                     s_lastFlush = Environment.TickCount;
-                    Verbose = File.Exists(Path.Combine(Paths.ModFolder, "verbose-log.txt"));
+                    Verbose = File.Exists(Path.Combine(Paths.DataFolder, "verbose-log.txt"));
                     // First in every file, and before each session's start line (LogReport sends only what follows it)
                     s_writer.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff") + " INFO " + LogPrivacy.Marker);
                     s_pending = true;

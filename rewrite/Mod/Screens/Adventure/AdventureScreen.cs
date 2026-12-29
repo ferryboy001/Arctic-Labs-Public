@@ -26,6 +26,8 @@ namespace HearthstoneAccess
         private State m_state;
         private AdventureChooserTray m_chooser;
         private UiMenu m_adventures;
+        private int m_blackrockOption = -1;
+        private string m_blackrockDescription;
         private DeckPickerTrayDisplay m_tray;
         private HorizontalMenu<DeckBoxItem> m_decks;
         private HorizontalMenu<PracticeOpponentItem> m_opponents;
@@ -83,6 +85,8 @@ namespace HearthstoneAccess
         private void ReadAdventures()
         {
             m_adventures = new UiMenu(this, Words.Get(WordKey.SCREEN_CHOOSE_ADVENTURE_SCREEN_MENU_TITLE), LeaveAdventures) { LettersFindItems = true };
+            m_blackrockOption = -1;
+            m_blackrockDescription = null;
             // Every one the game lists, as AdventureChooserTray.InitTrayWhenReady does: one the game nests under another
             // (Ashes of Outland's Story and Challenges, under its Prologue) comes after that one's modes, by its sort order
             var defs = AdventureScene.Get().GetSortedAdventureDefs();
@@ -117,13 +121,37 @@ namespace HearthstoneAccess
                 if (selected != null && selected.GetSelectedAdventure() == adventure && selected.GetSelectedMode() == mode)
                     m_adventures.SetIndex(m_adventures.GetNumItems());
                 string reason = Unavailable(adventure, mode, part);
-                var label = SpokenText.CombineWordsWithColon(def.GetAdventureName(),
-                    string.IsNullOrEmpty(reason) ? part.GetDescription() : reason);
+                string name = def.GetAdventureName();
+                string label;
+                if (Paths.IsSoloStone && adventure == AdventureDbId.BLACKROCK_CRASH && mode == AdventureModeDbId.DUNGEON_CRAWL
+                    && string.IsNullOrEmpty(reason))
+                {
+                    m_blackrockOption = m_adventures.GetNumItems();
+                    m_blackrockDescription = part.GetDescription();
+                    label = name;
+                }
+                else
+                {
+                    label = SpokenText.CombineWordsWithColon(name, string.IsNullOrEmpty(reason) ? part.GetDescription() : reason);
+                }
                 m_adventures.AddOption(label, () => Choose(adventure, mode, part));
             }
         }
 
-        private void LeaveAdventures() => m_chooser.m_BackButton.TriggerRelease();
+        private void LeaveAdventures()
+        {
+            if (m_chooser == null)
+            {
+                return;
+            }
+            if (Paths.IsSoloStone)
+            {
+                // The run and guest picker can remove their navigation handlers as the chooser takes focus.
+                Reflect.Call(m_chooser, "OnNavigateBack");
+                return;
+            }
+            m_chooser.m_BackButton.TriggerRelease();
+        }
 
         private static string Unavailable(AdventureDbId adventure, AdventureModeDbId mode, AdventureSubDef part)
         {
@@ -267,7 +295,10 @@ namespace HearthstoneAccess
             switch (Now)
             {
                 case State.ADVENTURES:
-                    return m_adventures.GetHelp();
+                    string help = m_adventures.GetHelp();
+                    return m_adventures.ExternalMenuSelection == m_blackrockOption && !string.IsNullOrWhiteSpace(m_blackrockDescription)
+                        ? SpokenText.CombineSentences(m_blackrockDescription, help)
+                        : help;
                 case State.DECKS:
                     return m_decks.GetHelp();
                 case State.OPPONENTS:

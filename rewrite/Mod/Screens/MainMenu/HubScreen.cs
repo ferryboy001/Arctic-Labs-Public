@@ -1,6 +1,7 @@
 using Hearthstone.BlackMarket;
 using PegasusShared;
 using System;
+using System.Collections.Generic;
 using HearthstoneAccess.Core;
 
 namespace HearthstoneAccess
@@ -93,7 +94,12 @@ namespace HearthstoneAccess
 
             if (offers.HasFlag(Offers.Play))
             {
-                if (!GameUtils.HasCompletedApprentice())
+                if (Paths.IsSoloStone)
+                {
+                    m_mainMenu.AddOption(KeyBinding.HUB_RANKED,
+                        () => ModeLabel(Words.Get(WordKey.SCREEN_HEARTHSTONE_PLAY_HEARTHSTONE), box.m_PlayButton), ClickPlay);
+                }
+                else if (!GameUtils.HasCompletedApprentice())
                 {
                     m_mainMenu.AddOption(Words.Get(WordKey.SCREEN_HEARTHSTONE_PLAY_HEARTHSTONE), PlayCasual);
                 }
@@ -169,7 +175,16 @@ namespace HearthstoneAccess
 
         private void OnClickModes()
         {
-            if (CanPress(Box.Get()?.m_GameModesButton)) Box.Get().m_GameModesButton.TriggerRelease();
+            var box = Box.Get();
+            var button = box?.m_GameModesButton;
+            if (Paths.IsSoloStone && GameUi.IsOn(button) && box.IsInStateWithButtons() && !GameUi.Leaving(SceneMgr.Mode.HUB)
+                && box.Field<HashSet<PegUIElement>>("OnPressDisabledButtons")?.Contains(button) != true)
+            {
+                // SoloStone handles this button through its local mode dispatcher while the retail box waits for net data.
+                box.FireButtonPressEvent(Box.ButtonType.GAME_MODES, false);
+                return;
+            }
+            if (CanPress(button)) button.TriggerRelease();
         }
 
         private void OnClickArena()

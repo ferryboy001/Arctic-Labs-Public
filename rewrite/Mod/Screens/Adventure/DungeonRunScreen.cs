@@ -105,7 +105,15 @@ namespace HearthstoneAccess
             m_playRequested = false;
         }
 
-        private void GoBack() => m_target.m_BackButton.TriggerRelease();
+        private void GoBack()
+        {
+            if (Paths.IsSoloStone && AdventureScene.Get()?.Field<bool>("m_isLoading") == true)
+            {
+                Ui.Output(this, CommonWords.GLOBAL_PLEASE_WAIT);
+                return;
+            }
+            m_target.m_BackButton.TriggerRelease();
+        }
 
         // ---- The next opponent
 

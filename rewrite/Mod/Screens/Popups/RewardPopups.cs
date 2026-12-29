@@ -75,6 +75,8 @@ namespace HearthstoneAccess
         internal void ReadSummary()
         {
             var data = m_target.GetDataModel();
+            // The final summary replaces the highlights. Closing it must not put focus back on disposed cards.
+            Ui.DropUI(OpenedPackPopup.Get());
             Ui.ShowUI(this);
             m_entries = new UiList<UiTextLines>(this, new List<UiTextLines>(4));
 

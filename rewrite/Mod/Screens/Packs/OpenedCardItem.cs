@@ -21,7 +21,7 @@ namespace HearthstoneAccess
             m_boosterCard = boosterCard;
         }
 
-        private bool IsRevealed => m_boosterCard != null || (m_card?.IsRevealed() ?? false);
+        private bool IsRevealed => m_boosterCard != null || (m_card != null && m_card.IsRevealed());
 
         internal override List<string> GetLines() => IsRevealed ? GetLinesForRevealedCard() : GetLinesForHiddenCard();
 
@@ -119,7 +119,9 @@ namespace HearthstoneAccess
 
         private EntityDef GetEntityDef()
         {
-            return m_card != null ? m_card.GetEntityDef() : DefLoader.Get().GetEntityDef(m_boosterCard.Def.Name);
+            if (m_card != null) return m_card.GetEntityDef();
+            var cardId = m_boosterCard?.Def?.Name;
+            return string.IsNullOrEmpty(cardId) ? null : DefLoader.Get()?.GetEntityDef(cardId);
         }
 
         private TAG_PREMIUM GetPremium()
